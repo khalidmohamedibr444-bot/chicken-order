@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}تفاصيل الطلب{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-2 admin-sidebar p-0">
+        <div class="p-3">
+            <h5><i class="fas fa-tachometer-alt"></i> لوحة الإدارة</h5>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}">
+            <i class="fas fa-home"></i> الرئيسية
+        </a>
+        <a href="{{ url_for('admin_products') }}">
+            <i class="fas fa-drumstick-bite"></i> المنتجات
+        </a>
+        <a href="{{ url_for('admin_orders') }}" class="active">
+            <i class="fas fa-box"></i> الطلبات
+        </a>
+        <a href="{{ url_for('admin_users') }}">
+            <i class="fas fa-users"></i> المستخدمين
+        </a>
+        <hr class="bg-light">
+        <a href="{{ url_for('index') }}">
+            <i class="fas fa-store"></i> عرض المتجر
+        </a>
+        <a href="{{ url_for('logout') }}">
+            <i class="fas fa-sign-out-alt"></i> خروج
+        </a>
+    </div>
+    
+    <div class="col-md-10 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-file-invoice"></i> تفاصيل الطلب #{{ order[0] }}</h2>
+            <a href="{{ url_for('admin_orders') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-right"></i> العودة للطلبات
+            </a>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">عناصر الطلب</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>المنتج</th>
+                                        <th>النوع</th>
+                                        <th>السعر/كجم</th>
+                                        <th>الوزن</th>
+                                        <th>المجموع</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in items %}
+                                    <tr>
+                                        <td><strong>{{ item[5] }}</strong></td>
+                                        <td><span class="badge bg-success">{{ item[6] }}</span></td>
+                                        <td>{{ "%.2f"|format(item[3]) }} جنيه</td>
+                                        <td>{{ "%.2f"|format(item[2]) }} كجم</td>
+                                        <td class="fw-bold text-primary">{{ "%.2f"|format(item[4]) }} جنيه</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot class="table-light">
+                                    <tr>
+                                        <td colspan="4" class="text-end"><strong>الإجمالي:</strong></td>
+                                        <td class="fw-bold text-primary fs-5">{{ "%.2f"|format(order[2]) }} جنيه</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">معلومات الطلب</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="text-muted small">الحالة</label>
+                            <div>
+                                {% if order[3] == 'pending' %}
+                                    <span class="badge bg-warning fs-6">قيد الانتظار</span>
+                                {% elif order[3] == 'processing' %}
+                                    <span class="badge bg-info fs-6">جاري التجهيز</span>
+                                {% elif order[3] == 'completed' %}
+                                    <span class="badge bg-success fs-6">مكتمل</span>
+                                {% elif order[3] == 'cancelled' %}
+                                    <span class="badge bg-danger fs-6">ملغي</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="text-muted small">تاريخ الطلب</label>
+                            <div><i class="fas fa-calendar"></i> {{ order[7] }}</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="text-muted small">المبلغ الإجمالي</label>
+                            <div class="fs-4 text-primary fw-bold">{{ "%.2f"|format(order[2]) }} جنيه</div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <h6 class="mb-3">معلومات العميل</h6>
+                        
+                        <div class="mb-2">
+                            <label class="text-muted small">الاسم</label>
+                            <div><i class="fas fa-user"></i> {{ order[10] }}</div>
+                        </div>
+                        
+                        <div class="mb-2">
+                            <label class="text-muted small">الهاتف</label>
+                            <div><i class="fas fa-phone"></i> {{ order[11] }}</div>
+                        </div>
+                        
+                        <div class="mb-2">
+                            <label class="text-muted small">عنوان التوصيل</label>
+                            <div><i class="fas fa-map-marker-alt"></i> {{ order[4] }}</div>
+                        </div>
+                        
+                        {% if order[6] %}
+                        <div class="mb-2">
+                            <label class="text-muted small">الملاحظات</label>
+                            <div class="alert alert-info mb-0 mt-1">
+                                <small>{{ order[6] }}</small>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if order[3] != 'completed' and order[3] != 'cancelled' %}
+                        <hr>
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('admin_update_order', order_id=order[0], status='processing') }}" 
+                               class="btn btn-warning btn-sm">
+                                <i class="fas fa-sync"></i> تحديث لجاري التجهيز
+                            </a>
+                            <a href="{{ url_for('admin_update_order', order_id=order[0], status='completed') }}" 
+                               class="btn btn-success btn-sm">
+                                <i class="fas fa-check"></i> تحديث لمكتمل
+                            </a>
+                            <a href="{{ url_for('admin_update_order', order_id=order[0], status='cancelled') }}" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('إلغاء هذا الطلب؟')">
+                                <i class="fas fa-times"></i> إلغاء الطلب
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

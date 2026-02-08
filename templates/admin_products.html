@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة المنتجات{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-2 admin-sidebar p-0">
+        <div class="p-3">
+            <h5><i class="fas fa-tachometer-alt"></i> لوحة الإدارة</h5>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}">
+            <i class="fas fa-home"></i> الرئيسية
+        </a>
+        <a href="{{ url_for('admin_products') }}" class="active">
+            <i class="fas fa-drumstick-bite"></i> المنتجات
+        </a>
+        <a href="{{ url_for('admin_orders') }}">
+            <i class="fas fa-box"></i> الطلبات
+        </a>
+        <a href="{{ url_for('admin_users') }}">
+            <i class="fas fa-users"></i> المستخدمين
+        </a>
+        <hr class="bg-light">
+        <a href="{{ url_for('index') }}">
+            <i class="fas fa-store"></i> عرض المتجر
+        </a>
+        <a href="{{ url_for('logout') }}">
+            <i class="fas fa-sign-out-alt"></i> خروج
+        </a>
+    </div>
+    
+    <div class="col-md-10 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-drumstick-bite"></i> إدارة المنتجات</h2>
+            <a href="{{ url_for('admin_add_product') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> إضافة منتج جديد
+            </a>
+        </div>
+        
+        {% if products %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>الرقم</th>
+                                <th>الصورة</th>
+                                <th>الاسم</th>
+                                <th>النوع</th>
+                                <th>السعر/كجم</th>
+                                <th>الحالة</th>
+                                <th>تاريخ الإضافة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                            <tr>
+                                <td>{{ product[0] }}</td>
+                                <td>
+                                    <img src="{{ product[5] }}" alt="{{ product[1] }}" 
+                                         style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px;">
+                                </td>
+                                <td><strong>{{ product[1] }}</strong></td>
+                                <td><span class="badge bg-success">{{ product[2] }}</span></td>
+                                <td class="text-primary fw-bold">{{ "%.2f"|format(product[4]) }} جنيه</td>
+                                <td>
+                                    {% if product[6] == 1 %}
+                                        <span class="badge bg-success">متاح</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">غير متاح</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ product[7] }}</td>
+                                <td>
+                                    <a href="{{ url_for('admin_edit_product', product_id=product[0]) }}" 
+                                       class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="{{ url_for('admin_delete_product', product_id=product[0]) }}" 
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('حذف هذا المنتج؟')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> لا توجد منتجات. أضف أول منتج!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

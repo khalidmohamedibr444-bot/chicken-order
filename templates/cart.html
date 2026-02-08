@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}السلة - ChickBox{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-shopping-cart"></i> سلة التسوق</h2>
+
+{% if cart_items %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>المنتج</th>
+                                <th>النوع</th>
+                                <th>السعر/كجم</th>
+                                <th>الوزن</th>
+                                <th>المجموع</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart_items %}
+                            <tr>
+                                <td><strong>{{ item.name }}</strong></td>
+                                <td><span class="badge bg-success">{{ item.type }}</span></td>
+                                <td>{{ "%.2f"|format(item.price_per_kg) }} جنيه</td>
+                                <td>{{ "%.2f"|format(item.weight) }} كجم</td>
+                                <td class="fw-bold text-primary">{{ "%.2f"|format(item.subtotal) }} جنيه</td>
+                                <td>
+                                    <a href="{{ url_for('remove_from_cart', product_id=item.id) }}" 
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('حذف هذا المنتج؟')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-receipt"></i> ملخص الطلب</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <span>المجموع الفرعي:</span>
+                    <strong>{{ "%.2f"|format(total) }} جنيه</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>التوصيل:</span>
+                    <strong>مجاني</strong>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-4">
+                    <h5>الإجمالي:</h5>
+                    <h5 class="text-primary">{{ "%.2f"|format(total) }} جنيه</h5>
+                </div>
+                
+                <a href="{{ url_for('checkout') }}" class="btn btn-success w-100 mb-2">
+                    <i class="fas fa-check-circle"></i> إتمام الطلب
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary w-100">
+                    <i class="fas fa-arrow-right"></i> متابعة التسوق
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+    <h3>السلة فارغة</h3>
+    <p class="text-muted mb-4">أضف بعض الدجاج الطازج للبدء!</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">
+        <i class="fas fa-shopping-bag"></i> تصفح المنتجات
+    </a>
+</div>
+{% endif %}
+{% endblock %}

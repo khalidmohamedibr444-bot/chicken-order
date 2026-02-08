@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}تعديل منتج{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-2 admin-sidebar p-0">
+        <div class="p-3">
+            <h5><i class="fas fa-tachometer-alt"></i> لوحة الإدارة</h5>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}">
+            <i class="fas fa-home"></i> الرئيسية
+        </a>
+        <a href="{{ url_for('admin_products') }}" class="active">
+            <i class="fas fa-drumstick-bite"></i> المنتجات
+        </a>
+        <a href="{{ url_for('admin_orders') }}">
+            <i class="fas fa-box"></i> الطلبات
+        </a>
+        <a href="{{ url_for('admin_users') }}">
+            <i class="fas fa-users"></i> المستخدمين
+        </a>
+        <hr class="bg-light">
+        <a href="{{ url_for('index') }}">
+            <i class="fas fa-store"></i> عرض المتجر
+        </a>
+        <a href="{{ url_for('logout') }}">
+            <i class="fas fa-sign-out-alt"></i> خروج
+        </a>
+    </div>
+    
+    <div class="col-md-10 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-edit"></i> تعديل المنتج</h2>
+            <a href="{{ url_for('admin_products') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-right"></i> العودة للمنتجات
+            </a>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">اسم المنتج</label>
+                                <input type="text" name="name" class="form-control" 
+                                       value="{{ product[1] }}" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">نوع الدجاج</label>
+                                <select name="type" class="form-select" required>
+                                    <option value="بلدي" {% if product[2] == 'بلدي' %}selected{% endif %}>بلدي</option>
+                                    <option value="ساسو" {% if product[2] == 'ساسو' %}selected{% endif %}>ساسو</option>
+                                    <option value="بيضاء" {% if product[2] == 'بيضاء' %}selected{% endif %}>بيضاء</option>
+                                    <option value="رومي" {% if product[2] == 'رومي' %}selected{% endif %}>رومي</option>
+                                    <option value="أورجانيك" {% if product[2] == 'أورجانيك' %}selected{% endif %}>أورجانيك</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">الوصف</label>
+                                <textarea name="description" class="form-control" rows="3" required>{{ product[3] }}</textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">السعر للكيلو (جنيه)</label>
+                                <input type="number" name="price_per_kg" class="form-control" 
+                                       step="0.01" min="0" value="{{ product[4] }}" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">رابط الصورة</label>
+                                <input type="url" name="image_url" class="form-control" 
+                                       value="{{ product[5] }}" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="available" 
+                                           id="available" {% if product[6] == 1 %}checked{% endif %}>
+                                    <label class="form-check-label" for="available">
+                                        المنتج متاح
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-save"></i> تحديث المنتج
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

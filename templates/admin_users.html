@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}إدارة المستخدمين{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-2 admin-sidebar p-0">
+        <div class="p-3">
+            <h5><i class="fas fa-tachometer-alt"></i> لوحة الإدارة</h5>
+        </div>
+        <a href="{{ url_for('admin_dashboard') }}">
+            <i class="fas fa-home"></i> الرئيسية
+        </a>
+        <a href="{{ url_for('admin_products') }}">
+            <i class="fas fa-drumstick-bite"></i> المنتجات
+        </a>
+        <a href="{{ url_for('admin_orders') }}">
+            <i class="fas fa-box"></i> الطلبات
+        </a>
+        <a href="{{ url_for('admin_users') }}" class="active">
+            <i class="fas fa-users"></i> المستخدمين
+        </a>
+        <hr class="bg-light">
+        <a href="{{ url_for('index') }}">
+            <i class="fas fa-store"></i> عرض المتجر
+        </a>
+        <a href="{{ url_for('logout') }}">
+            <i class="fas fa-sign-out-alt"></i> خروج
+        </a>
+    </div>
+    
+    <div class="col-md-10 p-4">
+        <h2 class="mb-4"><i class="fas fa-users"></i> إدارة المستخدمين</h2>
+        
+        {% if users %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>الرقم</th>
+                                <th>اسم المستخدم</th>
+                                <th>الاسم الكامل</th>
+                                <th>الهاتف</th>
+                                <th>العنوان</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td><strong>{{ user[0] }}</strong></td>
+                                <td>
+                                    <i class="fas fa-user-circle"></i> {{ user[1] }}
+                                </td>
+                                <td>{{ user[3] }}</td>
+                                <td>{{ user[4] }}</td>
+                                <td>{{ user[5] }}</td>
+                                <td>{{ user[7] }}</td>
+                                <td>
+                                    <a href="{{ url_for('admin_delete_user', user_id=user[0]) }}" 
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('حذف هذا المستخدم؟ ستبقى طلباته لكن بدون ارتباط.')">
+                                        <i class="fas fa-trash"></i> حذف
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> لا يوجد مستخدمين.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}طلباتي - ChickBox{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-box"></i> طلباتي</h2>
+
+{% if orders %}
+<div class="row">
+    {% for order in orders %}
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">طلب رقم #{{ order[0] }}</h6>
+                {% if order[3] == 'pending' %}
+                    <span class="badge bg-warning">قيد الانتظار</span>
+                {% elif order[3] == 'processing' %}
+                    <span class="badge bg-info">جاري التجهيز</span>
+                {% elif order[3] == 'completed' %}
+                    <span class="badge bg-success">مكتمل</span>
+                {% elif order[3] == 'cancelled' %}
+                    <span class="badge bg-danger">ملغي</span>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <i class="fas fa-calendar"></i> 
+                    <strong>التاريخ:</strong> {{ order[7] }}
+                </div>
+                <div class="mb-2">
+                    <i class="fas fa-money-bill-wave"></i> 
+                    <strong>الإجمالي:</strong> <span class="text-primary fw-bold">{{ "%.2f"|format(order[2]) }} جنيه</span>
+                </div>
+                <div class="mb-2">
+                    <i class="fas fa-map-marker-alt"></i> 
+                    <strong>العنوان:</strong> {{ order[4] }}
+                </div>
+                <div class="mb-2">
+                    <i class="fas fa-phone"></i> 
+                    <strong>الهاتف:</strong> {{ order[5] }}
+                </div>
+                {% if order[6] %}
+                <div class="mb-2">
+                    <i class="fas fa-sticky-note"></i> 
+                    <strong>الملاحظات:</strong> {{ order[6] }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fas fa-box-open fa-5x text-muted mb-4"></i>
+    <h3>لا توجد طلبات بعد</h3>
+    <p class="text-muted mb-4">ابدأ بطلب الدجاج الطازج الآن!</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">
+        <i class="fas fa-shopping-bag"></i> تصفح المنتجات
+    </a>
+</div>
+{% endif %}
+{% endblock %}
